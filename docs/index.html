@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEN Agent — Автоматизація СЕН</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:   #1a73e8;
+      --blue-d: #1558b0;
+      --green:  #1e8e3e;
+      --bg:     #f8f9fa;
+      --card:   #ffffff;
+      --text:   #202124;
+      --muted:  #5f6368;
+      --border: #dadce0;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+      color: #fff;
+      text-align: center;
+      padding: 64px 24px 56px;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: .4px;
+      padding: 4px 14px;
+      margin-bottom: 20px;
+    }
+    header h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 700; letter-spacing: -.5px; }
+    header p  { font-size: 18px; opacity: .88; margin-top: 12px; max-width: 560px; margin-inline: auto; }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--blue-d);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 999px;
+      text-decoration: none;
+      margin-top: 36px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.22);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .download-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.28); }
+    .download-btn svg  { flex-shrink: 0; }
+    .version-note { font-size: 13px; opacity: .7; margin-top: 12px; }
+
+    /* ── Main layout ── */
+    main { max-width: 860px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    section + section { margin-top: 52px; }
+    h2 { font-size: 22px; font-weight: 700; margin-bottom: 20px; }
+
+    /* ── Feature cards ── */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .feat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+    .feat .icon { font-size: 28px; margin-bottom: 10px; }
+    .feat h3   { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .feat p    { font-size: 14px; color: var(--muted); }
+
+    /* ── Steps ── */
+    .steps { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .steps li {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px;
+    }
+    .steps li div { font-size: 15px; }
+    .steps li strong { display: block; margin-bottom: 3px; }
+    .steps li span  { color: var(--muted); font-size: 13px; }
+
+    /* ── Requirements ── */
+    .reqs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .req-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 14px;
+    }
+    .req-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+    /* ── CTA strip ── */
+    .cta-strip {
+      background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 100%);
+      border: 1px solid #c5d8fb;
+      border-radius: var(--radius);
+      text-align: center;
+      padding: 40px 24px;
+      margin-top: 52px;
+    }
+    .cta-strip h2   { margin-bottom: 8px; }
+    .cta-strip p    { color: var(--muted); margin-bottom: 24px; }
+    .cta-strip .download-btn { color: #fff; background: var(--blue); box-shadow: 0 4px 16px rgba(26,115,232,.35); }
+    .cta-strip .download-btn:hover { box-shadow: 0 8px 24px rgba(26,115,232,.45); }
+
+    /* ── Footer ── */
+    footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px; border-top: 1px solid var(--border); }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">🇺🇦 Зроблено для порталу СЕН</div>
+  <h1>🤖 SEN Agent</h1>
+  <p>Автоматизація реєстрації косметичних продуктів на sen-cosmetic.moz.gov.ua — без ручної роботи.</p>
+
+  <a class="download-btn"
+     href="https://github.com/Homka13/SEN-Agent/releases/download/latest/SEN-Agent-Windows.zip">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    Завантажити для Windows
+  </a>
+  <div class="version-note">Windows 10 / 11 · 64-bit · безплатно</div>
+</header>
+
+<main>
+
+  <!-- Features -->
+  <section>
+    <h2>✨ Що вміє агент</h2>
+    <div class="features">
+      <div class="feat">
+        <div class="icon">🔐</div>
+        <h3>Автоматична авторизація</h3>
+        <p>Вхід через КЕП-ключ (.pfx) та пароль — без ручного клікання.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">📝</div>
+        <h3>Три режими додавання</h3>
+        <p>Один товар вручну, по черзі з файлу або пакетне завантаження CSV.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">📂</div>
+        <h3>Excel і CSV</h3>
+        <p>Автоматична конвертація .xlsx під капотом — просто вказуєш файл.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🛡</div>
+        <h3>Валідація перед відправкою</h3>
+        <p>Перевірка формату, дублів та логічних зв'язків ще до роботи агента.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🧠</div>
+        <h3>Навчається з часом</h3>
+        <p>Зберігає вдалі дії та використовує їх при наступних запусках — економить токени API.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🔑</div>
+        <h3>Безпечне зберігання секретів</h3>
+        <p>API-ключ та пароль — у захищеному сховищі Windows, не у файлі.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Requirements -->
+  <section>
+    <h2>⚙️ Вимоги</h2>
+    <div class="reqs">
+      <div class="req-chip"><span class="dot"></span>Windows 10 або 11 (64-bit)</div>
+      <div class="req-chip"><span class="dot"></span>Google Chrome встановлений</div>
+      <div class="req-chip"><span class="dot"></span>Anthropic API Key (claude.ai)</div>
+      <div class="req-chip"><span class="dot"></span>КЕП-ключ у форматі .pfx</div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section>
+    <h2>🚀 Як почати</h2>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div>
+          <strong>Завантажте і розпакуйте</strong>
+          <span>Завантажте ZIP, розпакуйте <code>SEN Agent.exe</code> у будь-яку папку.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div>
+          <strong>Запустіть та введіть секрети</strong>
+          <span>Вкажіть шлях до .pfx-ключа, пароль і Anthropic API Key. Поставте галочку «Зберігати» — наступного разу вводити не доведеться.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div>
+          <strong>Авторизуйтесь</strong>
+          <span>Натисніть «🔑 Авторизуватись (у фоні)» — агент зайде на портал і збереже сесію.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div>
+          <strong>Виберіть режим і запускайте</strong>
+          <span>Tab 1 — один товар або по черзі з файлу. Tab 2 — пакетне завантаження CSV.</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <h2>Готові спробувати?</h2>
+    <p>Один файл, жодних інсталяцій Python чи залежностей.</p>
+    <a class="download-btn"
+       href="https://github.com/Homka13/SEN-Agent/releases/download/latest/SEN-Agent-Windows.zip">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Завантажити SEN Agent
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <p>Відкритий код · <a href="https://github.com/Homka13/Browser-Automation">GitHub</a> · Питання та баги — через <a href="https://github.com/Homka13/Browser-Automation/issues">Issues</a></p>
+</footer>
+
+</body>
+</html>
