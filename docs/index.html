@@ -46,22 +46,28 @@
     header h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 700; letter-spacing: -.5px; }
     header p  { font-size: 18px; opacity: .88; margin-top: 12px; max-width: 560px; margin-inline: auto; }
 
+    .download-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+    }
     .download-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       background: #fff;
       color: var(--blue-d);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
-      padding: 16px 36px;
+      padding: 14px 28px;
       border-radius: 999px;
       text-decoration: none;
-      margin-top: 36px;
-      box-shadow: 0 4px 20px rgba(0,0,0,.22);
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
       transition: transform .15s, box-shadow .15s;
     }
-    .download-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.28); }
+    .download-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.22); }
     .download-btn svg  { flex-shrink: 0; }
     .version-note { font-size: 13px; opacity: .7; margin-top: 12px; }
 
@@ -145,16 +151,27 @@
   <h1>🤖 SEN Agent</h1>
   <p>Автоматизація реєстрації косметичних продуктів на sen-cosmetic.moz.gov.ua — без ручної роботи.</p>
 
-  <a class="download-btn"
-     href="https://github.com/Homka13/SEN-Agent/releases/download/latest/SEN-Agent-Windows.zip">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-      <polyline points="7 10 12 15 17 10"/>
-      <line x1="12" y1="15" x2="12" y2="3"/>
-    </svg>
-    Завантажити для Windows
-  </a>
-  <div class="version-note">Windows 10 / 11 · 64-bit · безплатно</div>
+  <div class="download-group">
+    <a class="download-btn"
+       href="https://github.com/Homka13/SEN-Agent/releases/download/latest/SEN-Agent-Windows.zip">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Завантажити для Windows
+    </a>
+    <a class="download-btn"
+       href="https://github.com/Homka13/SEN-Agent/releases/download/latest/SEN-Agent-Mac.zip">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Завантажити для macOS
+    </a>
+  </div>
+  <div class="version-note">Безкоштовно · Windows 10/11 · macOS (Intel / Apple Silicon)</div>
 </header>
 
 <main>
@@ -200,9 +217,9 @@
   <section>
     <h2>⚙️ Вимоги</h2>
     <div class="reqs">
-      <div class="req-chip"><span class="dot"></span>Windows 10 або 11 (64-bit)</div>
+      <div class="req-chip"><span class="dot"></span>Windows 10/11 (64-bit) або macOS</div>
       <div class="req-chip"><span class="dot"></span>Google Chrome встановлений</div>
-      <div class="req-chip"><span class="dot"></span>Anthropic API Key (claude.ai)</div>
+      <div class="req-chip"><span class="dot"></span>API-ключ (Anthropic / Gemini / OpenAI)</div>
       <div class="req-chip"><span class="dot"></span>КЕП-ключ у форматі .pfx</div>
     </div>
   </section>
@@ -215,14 +232,14 @@
         <div class="step-num">1</div>
         <div>
           <strong>Завантажте і розпакуйте</strong>
-          <span>Завантажте ZIP, розпакуйте <code>SEN Agent.exe</code> у будь-яку папку.</span>
+          <span>Завантажте ZIP, розпакуйте <code>SEN Agent.exe</code> (Windows) або <code>SEN Agent.app</code> (macOS). На macOS у разі блокування Gatekeeper запустіть <code>xattr -cr "SEN Agent.app"</code>.</span>
         </div>
       </li>
       <li>
         <div class="step-num">2</div>
         <div>
           <strong>Запустіть та введіть секрети</strong>
-          <span>Вкажіть шлях до .pfx-ключа, пароль і Anthropic API Key. Поставте галочку «Зберігати» — наступного разу вводити не доведеться.</span>
+          <span>Вкажіть шлях до .pfx-ключа, пароль і API-ключ. Поставте галочку «Зберігати» — наступного разу вводити не доведеться.</span>
         </div>
       </li>
       <li>
@@ -246,15 +263,26 @@
   <div class="cta-strip">
     <h2>Готові спробувати?</h2>
     <p>Один файл, жодних інсталяцій Python чи залежностей.</p>
-    <a class="download-btn"
-       href="https://github.com/Homka13/SEN-Agent/releases/download/latest/SEN-Agent-Windows.zip">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-      Завантажити SEN Agent
-    </a>
+    <div class="download-group">
+      <a class="download-btn"
+         href="https://github.com/Homka13/SEN-Agent/releases/download/latest/SEN-Agent-Windows.zip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Завантажити для Windows
+      </a>
+      <a class="download-btn"
+         href="https://github.com/Homka13/SEN-Agent/releases/download/latest/SEN-Agent-Mac.zip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Завантажити для macOS
+      </a>
+    </div>
   </div>
 
 </main>
